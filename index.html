@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferragem na Mão - Sistema de Consumo</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- jsPDF UMD (CORRETO) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI}
+body{background:linear-gradient(135deg,#ff7a00,#ff9f43);padding:15px}
+.container{background:#fff;max-width:1100px;margin:auto;padding:25px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.15)}
+h1{text-align:center;color:#ff6a00;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:15px}
+label{font-size:13px;color:#555;margin-bottom:4px;display:block}
+input{width:100%;padding:8px;border-radius:6px;border:1px solid #ddd}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:15px}
+button{padding:8px 14px;border:none;border-radius:6px;cursor:pointer;font-weight:bold}
+.btn-primary{background:#ff7a00;color:#fff}
+.btn-warning{background:#ffa502;color:#fff}
+.btn-danger{background:#e84118;color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;text-align:center;border-bottom:1px solid #eee}
+th{background:#fff3e6;color:#ff6a00}
+.total-box{margin-top:15px;padding:12px;background:#fff3e6;border-left:5px solid #ff7a00;font-weight:bold;border-radius:8px}
+canvas{margin-top:20px;background:#fff;padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Ferragem na Mão - Consumo Elétrico</h1>
+
+<div class="form-grid">
+<div><label>Equipamento</label><input type="text" id="name"></div>
+<div><label>Quantidade</label><input type="number" id="quantity" value="1" min="1"></div>
+<div><label>Potência (W)</label><input type="number" id="power"></div>
+<div><label>Horas/dia</label><input type="number" step="0.1" id="hours"></div>
+<div><label>Dias/mês</label><input type="number" id="days" value="30"></div>
+<div><label>Valor kWh (R$)</label><input type="number" step="0.01" id="price" value="0.90"></div>
+</div>
+
+<div class="actions">
+<button class="btn-primary" onclick="addOrUpdate()">Salvar</button>
+<button class="btn-danger" onclick="resetAll()">Resetar</button>
+<button class="btn-primary" onclick="exportPDF()">Exportar PDF</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Equipamento</th>
+<th>Qtd</th>
+<th>Consumo (kWh)</th>
+<th>Custo (R$)</th>
+<th>Ações</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<div class="total-box" id="totals">
+Total Consumo: 0 kWh | Total Custo: R$ 0.00
+</div>
+
+<canvas id="consumptionChart"></canvas>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

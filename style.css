@@ -1,0 +1,17 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:linear-gradient(135deg,#ff7a00,#ff9f43);padding:20px}
+.container{background:#fff;max-width:1100px;margin:auto;padding:25px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.15)}
+h1{text-align:center;color:#ff6a00}
+.subtitle{text-align:center;margin-bottom:20px;color:#666}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:15px}
+input{padding:8px;border:1px solid #ddd;border-radius:6px}
+.buttons{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+button{padding:8px 14px;border:none;border-radius:6px;background:#ff7a00;color:#fff;cursor:pointer;font-weight:bold}
+button.danger{background:#e84118}
+button.export{background:#2f3640}
+table{width:100%;border-collapse:collapse;margin-bottom:15px}
+th,td{padding:8px;text-align:center;border-bottom:1px solid #eee}
+th{background:#fff3e6;color:#ff6a00}
+.totals{background:#fff3e6;padding:10px;border-left:5px solid #ff7a00;font-weight:bold;margin-bottom:20px;border-radius:8px}
+canvas{background:#fff;border-radius:10px;padding:10px}
+@media(max-width:600px){.buttons{flex-direction:column}}
